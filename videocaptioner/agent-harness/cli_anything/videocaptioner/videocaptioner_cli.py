@@ -76,6 +76,13 @@ def cli(ctx, use_json):
     if ctx.invoked_subcommand is None:
         ctx.invoke(repl)
 
+    if _json_output and ctx.invoked_subcommand is None:
+        # If we are just calling the root help/json, we might want a JSON representation
+        # of the CLI structure, but Click's --help is designed for humans.
+        # To support --json --help, we'd need to override the help format.
+        pass
+
+
 
 # ── Transcribe ──────────────────────────────────────────────────
 @cli.command()
