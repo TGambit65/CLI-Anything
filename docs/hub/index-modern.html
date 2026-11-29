@@ -869,7 +869,7 @@
       top: 16px;
       z-index: 6;
       margin: 1.15rem;
-      padding: 1rem;
+      padding: 0.75rem;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
       background: linear-gradient(180deg, rgba(14, 18, 26, 0.94), rgba(20, 26, 36, 0.84));
@@ -1488,7 +1488,7 @@
       box-shadow: var(--shadow-md);
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.8rem;
+      gap: 0.55rem;
     }
 
     .footer-band,
@@ -1496,25 +1496,26 @@
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
       background: rgba(255,255,255,0.03);
-      padding: 1rem 1.05rem;
+      padding: 0.72rem 0.85rem;
     }
 
     .footer-band {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.38rem;
     }
 
     .footer-label {
       color: var(--text-tertiary);
-      font-size: 0.74rem;
+      font-size: 0.68rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
     .footer-copy {
       color: var(--text-secondary);
-      font-size: 0.95rem;
+      font-size: 0.88rem;
+      line-height: 1.38;
     }
 
     .footer-copy a,
@@ -1530,97 +1531,103 @@
 
     .footer-brand {
       color: var(--text-tertiary);
-      font-size: 0.86rem;
+      font-size: 0.78rem;
+      line-height: 1.3;
     }
 
     .footer-stats {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 0.55rem;
-      width: min(760px, 100%);
+      justify-content: flex-start;
+      width: 100%;
       margin: 0 auto;
+      padding: 0.1rem 0 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
     }
 
     .footer-analytics-board {
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
-      padding: 0.34rem 0.95rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 0.24rem 0.72rem;
+      min-width: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      font-size: 0.74rem;
+      line-height: 1.35;
+      color: var(--text-tertiary);
+    }
+
+    .analytics-kicker,
+    .analytics-row,
+    .analytics-key,
+    .metric-cell,
+    .metric-pair {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .analytics-kicker {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-right: 0.05rem;
     }
 
     .analytics-row {
-      display: grid;
-      grid-template-columns: minmax(0, 168px) repeat(3, minmax(0, 1fr));
-      align-items: end;
-      gap: 0.7rem;
-      padding: 0.74rem 0;
+      gap: 0.38rem;
     }
 
-    .analytics-row + .analytics-row {
-      border-top: 1px solid var(--border);
+    .analytics-key {
+      font-size: 0.68rem;
+      color: var(--text-tertiary);
+      font-variant-numeric: tabular-nums;
     }
 
     .analytics-title {
-      font-size: 0.93rem;
       font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      color: var(--text-secondary);
     }
 
     .metric-cell {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.18rem;
-      min-width: 0;
+      gap: 0.22rem;
     }
 
     .metric-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.34rem;
-      min-width: 0;
-      font-size: 0.69rem;
       color: var(--text-tertiary);
-      letter-spacing: 0.01em;
-      white-space: nowrap;
     }
 
-    .metric-dot {
-      width: 0.42rem;
-      height: 0.42rem;
-      border-radius: 999px;
-      flex-shrink: 0;
-      background: rgba(129, 144, 171, 0.55);
-    }
-
-    .metric-value {
-      font-size: 1.05rem;
+    .metric-value,
+    .metric-pair strong {
+      font-size: 0.84rem;
       line-height: 1;
       color: var(--text);
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.018em;
       white-space: nowrap;
     }
 
-    .metric-cell.total .metric-value {
-      font-weight: 700;
+    .metric-pair {
+      gap: 0.18rem;
+      color: var(--text-tertiary);
     }
 
-    .metric-cell.human .metric-dot {
-      background: var(--green);
+    .metric-pair .human-value,
+    .metric-pair .agent-value {
+      color: var(--text);
     }
 
-    .metric-cell.agent .metric-dot {
-      background: var(--accent);
-    }
-
-    .metric-cell.total .metric-label {
-      color: var(--text-secondary);
+    .analytics-divider {
+      width: 1px;
+      height: 0.78rem;
+      background: var(--border);
+      flex: 0 0 auto;
+      transform: translateY(0.12rem);
     }
 
     .sr-only {
@@ -1739,14 +1746,7 @@
         grid-template-columns: 1fr;
       }
 
-      .analytics-row {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.5rem 0.75rem;
-      }
-
-      .analytics-title {
-        grid-column: 1 / -1;
-      }
+      .footer-analytics-board { justify-content: flex-start; }
     }
 
     @media (max-width: 640px) {
@@ -1821,18 +1821,11 @@
         padding-right: 0.9rem;
       }
 
-      .footer-analytics-board {
-        padding: 0.3rem 0.78rem;
+      .footer-stats {
+        padding: 0.5rem 0.68rem;
       }
 
-      .analytics-row {
-        padding: 0.58rem 0;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .analytics-title {
-        grid-column: 1 / -1;
-      }
+      .analytics-divider { display: none; }
     }
   </style>
   <!-- Analytics provider is configured in the footer script. -->
@@ -1849,12 +1842,17 @@
       </a>
       <div class="nav-links">
         <a class="nav-link" href="https://github.com/HKUDS/CLI-Anything/blob/main/skills/cli-hub-meta-skill/SKILL.md" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 18.5 9.8-9.8"/><path d="m13.7 6.9 3.4 3.4"/><path d="M18 4v2.4"/><path d="M16.8 5.2h2.4"/><path d="M7.5 4.8v2"/><path d="M6.5 5.8h2"/><path d="M18.2 15.8v2"/><path d="M17.2 16.8h2"/></svg>
           SKILL.md
         </a>
         <a class="nav-link" href="https://github.com/HKUDS/CLI-Anything" target="_blank">
           <svg viewBox="0 0 98 96" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6C29.304 70.25 17.9 66.013 17.9 47.02c0-5.52 1.94-10.046 5.127-13.58-.486-1.302-2.264-6.437.486-13.34 0 0 4.206-1.302 13.59 5.216 3.963-1.14 8.17-1.628 12.34-1.628 4.17 0 8.376.568 12.34 1.628 9.384-6.518 13.59-5.216 13.59-5.216 2.75 6.903.972 12.038.486 13.34 3.268 3.534 5.127 8.06 5.127 13.58 0 19.074-11.485 23.15-22.328 24.29 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"/></svg>
           GitHub
           <span class="nav-link-stars" data-github-stars aria-label="GitHub star count">--</span>
+        </a>
+        <a class="nav-link" href="https://arxiv.org/abs/2606.03854" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h8.2L19 7.3v12A1.7 1.7 0 0 1 17.3 21H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/><path d="M15 3.5v4h4"/><path d="M8.5 11.2h7"/><path d="M8.5 14.5h7"/><path d="M8.5 17.8h4.5"/><path d="M10 3.5v5l1.7-1.1L13.4 8.5v-5"/></svg>
+          Tech Report
         </a>
         <a class="nav-link" href="https://github.com/HKUDS/CLI-Anything/blob/main/CONTRIBUTING.md" target="_blank">Contribute</a>
         <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
@@ -2091,38 +2089,18 @@
         <div class="footer-brand">Powered by <a href="https://github.com/HKUDS/CLI-Anything" target="_blank">CLI-Anything</a></div>
       </div>
       <div class="footer-stats">
-        <div class="footer-label">Traffic Snapshot</div>
         <div class="footer-analytics-board" aria-label="Traffic snapshot">
-          <div class="analytics-row">
-            <div class="analytics-title">Website Visits</div>
-            <div class="metric-cell total">
-              <span class="metric-label">Total</span>
-              <strong id="stat-total" class="metric-value">...</strong>
-            </div>
-            <div class="metric-cell human">
-              <span class="metric-label"><span class="metric-dot" aria-hidden="true"></span>Human</span>
-              <strong id="stat-human" class="metric-value">...</strong>
-            </div>
-            <div class="metric-cell agent">
-              <span class="metric-label"><span class="metric-dot" aria-hidden="true"></span>Agent</span>
-              <strong id="stat-agent" class="metric-value">...</strong>
-            </div>
-          </div>
-          <div class="analytics-row">
-            <div class="analytics-title">CLI-Hub Usage</div>
-            <div class="metric-cell total">
-              <span class="metric-label">Total</span>
-              <strong id="stat-cli-total" class="metric-value">...</strong>
-            </div>
-            <div class="metric-cell human">
-              <span class="metric-label"><span class="metric-dot" aria-hidden="true"></span>Human</span>
-              <strong id="stat-cli-human" class="metric-value">...</strong>
-            </div>
-            <div class="metric-cell agent">
-              <span class="metric-label"><span class="metric-dot" aria-hidden="true"></span>Agent</span>
-              <strong id="stat-cli-agent" class="metric-value">...</strong>
-            </div>
-          </div>
+          <span class="analytics-kicker">Traffic</span>
+          <span class="analytics-row">
+            <span class="analytics-title">Web</span>
+            <strong id="stat-web-unique" class="metric-value">...</strong>
+          </span>
+          <span class="analytics-divider" aria-hidden="true"></span>
+          <span class="analytics-row">
+            <span class="analytics-title">CLI</span>
+            <strong id="stat-cli-total" class="metric-value">...</strong>
+            <span class="metric-pair"><strong id="stat-cli-human" class="human-value">...</strong>/<strong id="stat-cli-agent" class="agent-value">...</strong></span>
+          </span>
         </div>
       </div>
     </footer>
@@ -2156,6 +2134,7 @@
 
     const REPO = 'https://github.com/HKUDS/CLI-Anything';
     const GITHUB_REPO_API = 'https://api.github.com/repos/HKUDS/CLI-Anything';
+    const GITHUB_STARS_BADGE_API = 'https://img.shields.io/github/stars/HKUDS/CLI-Anything.json';
     const REPO_SKILLS_SOURCE = 'HKUDS/CLI-Anything';
     const REGISTRY_URLS = [
       '../../registry.json',
@@ -2204,8 +2183,34 @@
       }).format(value);
     }
 
+    function formatBadgeCount(value) {
+      if (typeof value !== 'string') return null;
+      const label = value.trim();
+      return label ? label.toUpperCase() : null;
+    }
+
+    function renderGitHubStars(label, title) {
+      document.querySelectorAll('[data-github-stars]').forEach((el) => {
+        el.textContent = label;
+        el.setAttribute('aria-label', title);
+        el.title = title;
+      });
+    }
+
     async function loadGitHubStars() {
       try {
+        try {
+          const badgeResp = await fetch(GITHUB_STARS_BADGE_API);
+          if (badgeResp.ok) {
+            const badge = await badgeResp.json();
+            const badgeLabel = formatBadgeCount(badge.message || badge.value);
+            if (badgeLabel) {
+              renderGitHubStars(badgeLabel, badgeLabel + ' GitHub stars');
+              return;
+            }
+          }
+        } catch (_) {}
+
         const resp = await fetch(GITHUB_REPO_API, {
           headers: { Accept: 'application/vnd.github+json' }
         });
@@ -2215,11 +2220,7 @@
         const stars = repo.stargazers_count;
         if (typeof stars !== 'number') return;
 
-        document.querySelectorAll('[data-github-stars]').forEach((el) => {
-          el.textContent = formatCompactCount(stars);
-          el.setAttribute('aria-label', stars.toLocaleString('en-US') + ' GitHub stars');
-          el.title = stars.toLocaleString('en-US') + ' GitHub stars';
-        });
+        renderGitHubStars(formatCompactCount(stars), stars.toLocaleString('en-US') + ' GitHub stars');
       } catch (_) {
         // Keep fallback placeholder when GitHub API is unavailable.
       }
@@ -2633,12 +2634,6 @@
       const ANALYTICS_PROVIDER = 'posthog';
       const ANALYTICS_SITE = 'clianything.cc';
       const COUNTED_HOSTS = new Set(['clianything.cc', 'www.clianything.cc']);
-      // Fixed Umami baseline from remote main. Runtime PostHog counts are
-      // queried live and added to this.
-      const UMAMI_BASELINE_STATS = {
-        human: 7689, agent: 13434,
-        cli_hub_human: 3237, cli_hub_agent: 13124,
-      };
       const ANALYTICS_TEST_RUN = new URLSearchParams(location.search).get('analytics_test_run') || '';
       const POSTHOG_CONFIG = {
         projectToken: 'phc_ovP8d5bmjpn8YZnTo7pb6rE3TikcAMgmNVt75o3Ywejz',
@@ -2701,12 +2696,15 @@
       }
 
       function applyVisitorStats(stats) {
-        document.getElementById('stat-total').textContent = (stats.total || 0).toLocaleString();
-        document.getElementById('stat-human').textContent = (stats.human || 0).toLocaleString();
-        document.getElementById('stat-agent').textContent = (stats.agent || 0).toLocaleString();
-        document.getElementById('stat-cli-total').textContent = (stats.cli_hub_total || 0).toLocaleString();
-        document.getElementById('stat-cli-human').textContent = (stats.cli_hub_human || 0).toLocaleString();
-        document.getElementById('stat-cli-agent').textContent = (stats.cli_hub_agent || 0).toLocaleString();
+        const formatK = (val) => {
+          const n = Number(val) || 0;
+          if (!n) return '0K';
+          return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+        };
+        document.getElementById('stat-web-unique').textContent = formatK(stats.web_unique_visitors);
+        document.getElementById('stat-cli-total').textContent = formatK(stats.cli_hub_total);
+        document.getElementById('stat-cli-human').textContent = formatK(stats.cli_hub_human);
+        document.getElementById('stat-cli-agent').textContent = formatK(stats.cli_hub_agent);
       }
 
       function readUaBrands() {
@@ -2908,55 +2906,35 @@
       });
 
       // ── Live analytics via Cloudflare Worker proxy ──
-      // PostHog key lives as a Worker secret (repo:
-      // ~/clianything-analytics-worker). Runtime PostHog counts are queried
-      // every refresh and added to the fixed pre-migration Umami baseline.
+      // Runtime stats are fetched once per page load and rendered as compact
+      // Cloudflare unique visitor and CLI-Hub usage counters.
       const ANALYTICS_PROXY_URL = 'https://analytics.clianything.cc/';
-      const LIVE_STATS_REFRESH_MS = 60_000;
       const ZERO_STATS = {
-        human: 0, agent: 0,
+        web_unique_visitors: 0,
+        cli_hub_total: 0,
         cli_hub_human: 0, cli_hub_agent: 0,
       };
 
-      async function fetchPosthogTotals() {
-        const hogql = (
-          "select " +
-          "countIf(event = 'visit-human' and properties.source = 'web' and properties.site = 'clianything.cc') as human, " +
-          "countIf(event = 'visit-agent' and properties.source = 'web' and properties.site = 'clianything.cc') as agent, " +
-          "countIf(event = 'cli-hub call' and properties.source = 'cli' and properties.channel = 'cli-hub' and properties.is_agent = false) as cli_hub_human, " +
-          "countIf(event = 'cli-hub call' and properties.source = 'cli' and properties.channel = 'cli-hub' and properties.is_agent = true) as cli_hub_agent " +
-          "from events"
-        );
-        const response = await fetch(ANALYTICS_PROXY_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query: { kind: 'HogQLQuery', query: hogql } }),
-        });
-        if (!response.ok) throw new Error('posthog query http ' + response.status);
+      function normalizeStats(stats) {
+        const cliHubHuman = Number(stats && stats.cli_hub_human) || 0;
+        const cliHubAgent = Number(stats && stats.cli_hub_agent) || 0;
+        return {
+          web_unique_visitors: Number(stats && (stats.web_unique_visitors ?? stats.total)) || 0,
+          cli_hub_total: Number(stats && stats.cli_hub_total) || cliHubHuman + cliHubAgent,
+          cli_hub_human: cliHubHuman,
+          cli_hub_agent: cliHubAgent,
+        };
+      }
+
+      async function fetchWorkerStats() {
+        const response = await fetch(ANALYTICS_PROXY_URL + 'stats');
+        if (!response.ok) throw new Error('analytics stats http ' + response.status);
         const data = await response.json();
-        const row = (data.results && data.results[0]) || [0, 0, 0, 0];
-        return {
-          human: Number(row[0]) || 0,
-          agent: Number(row[1]) || 0,
-          cli_hub_human: Number(row[2]) || 0,
-          cli_hub_agent: Number(row[3]) || 0,
-        };
+        return normalizeStats(data.stats || data);
       }
 
-      function sumStats(a, b) {
-        const out = {};
-        for (const key of Object.keys(ZERO_STATS)) out[key] = (a[key] || 0) + (b[key] || 0);
-        return out;
-      }
-
-      function withDerivedTotals(s) {
-        // cli-hub call is emitted once per invocation, so action events like
-        // install/launch must not be added here or usage would be double-counted.
-        return {
-          ...s,
-          total: s.human + s.agent,
-          cli_hub_total: s.cli_hub_human + s.cli_hub_agent,
-        };
+      async function fetchVisitorStats() {
+        return fetchWorkerStats();
       }
 
       function hasAnyStats(s) {
@@ -2964,16 +2942,14 @@
       }
 
       async function refreshVisitorStats() {
-        const posthog = await fetchPosthogTotals();
-        const merged = sumStats(UMAMI_BASELINE_STATS, posthog);
-        if (!hasAnyStats(merged)) return false;
-        applyVisitorStats(withDerivedTotals(merged));
+        const stats = await fetchVisitorStats();
+        if (!hasAnyStats(stats)) return false;
+        applyVisitorStats(stats);
         return true;
       }
 
       async function loadVisitorStats() {
         await refreshVisitorStats().catch(() => false);
-        setInterval(() => { refreshVisitorStats().catch(() => false); }, LIVE_STATS_REFRESH_MS);
       }
 
       loadVisitorStats();
